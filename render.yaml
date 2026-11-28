@@ -2,7 +2,7 @@ services:
   - type: web
     name: siteforge-studio
     runtime: node
-    plan: starter
+    plan: pro
     buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /
