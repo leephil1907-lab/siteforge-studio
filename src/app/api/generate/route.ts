@@ -7,7 +7,8 @@ export const runtime = "nodejs";
 
 const schema = z.object({
   brief: z.string().trim().min(20).max(12000),
-  preset: z.enum(["corporate", "luxury", "web3", "real-estate", "fashion"]),\n  editor: z.object({ title:z.string().max(64).optional(), description:z.string().max(1200).optional(), email:z.string().max(180).optional(), background:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), accent:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), ink:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() }).optional(),
+  preset: z.enum(["corporate", "luxury", "web3", "real-estate", "fashion"]),
+  editor: z.object({ title:z.string().max(64).optional(), description:z.string().max(1200).optional(), email:z.string().max(180).optional(), background:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), accent:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), ink:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() }).optional(),
 });
 
 export async function POST(request: Request) {
