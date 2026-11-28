@@ -1,5 +1,9 @@
 name: Site Forge CI
 
+concurrency:
+  group: siteforge-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
