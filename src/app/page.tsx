@@ -1,6 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
-import {ArrowDownRight,ArrowUpRight,Check,ChevronDown,Command,Copy,Download,Layers3,LayoutTemplate, Sparkles, WandSparkles, Zap, Globe2, Monitor, Smartphone, Settings2, Plus, Search, SlidersHorizontal, Code2, Eye, Clock3, Aperture, CircleHelp, PanelTop, ArrowRight, X} from "lucide-react";
+import {ArrowUpRight,Check,Download,Layers3,Sparkles,WandSparkles,Zap,Settings2,Eye,Aperture} from "lucide-react";
 import {presets,sections} from "@/lib/catalog";
 type Preset=typeof presets[number]["id"];
 const examples=["A premium architecture studio in Lagos. Editorial, minimal, warm stone palette. Showcase residential projects and attract qualified enquiries.","A next-generation Web3 analytics platform. Dark cinematic direction, electric violet accents, clear product value and strong conversion.","An independent fashion label. Art-directed campaign imagery, oversized typography, restrained navigation and immersive collection storytelling."];
