@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 
 const schema = z.object({
   brief: z.string().trim().min(20).max(12000),
-  preset: z.enum(["corporate", "luxury", "web3", "real-estate", "fashion"]),
+  preset: z.enum(["corporate", "luxury", "web3", "real-estate", "fashion"]),\n  editor: z.object({ title:z.string().max(64).optional(), description:z.string().max(1200).optional(), email:z.string().max(180).optional(), background:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), accent:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(), ink:z.string().regex(/^#[0-9a-fA-F]{6}$/).optional() }).optional(),
 });
 
 export async function POST(request: Request) {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     if (!parsed.success) {
       return NextResponse.json({ error: "Add a brief of at least 20 characters and choose an art direction." }, { status: 400 });
     }
-    const project = generateProject(parsed.data.brief, parsed.data.preset);
+    const project = generateProject(parsed.data.brief, parsed.data.preset, parsed.data.editor);
     const zip = new JSZip();
     Object.entries(project.files).forEach(([path, content]) => zip.file(path, content));
     const zipBase64 = await zip.generateAsync({ type: "base64", compression: "DEFLATE" });
