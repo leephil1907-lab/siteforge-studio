@@ -1,38 +1,49 @@
 # Site Forge
 
-**Forge exceptional digital experiences.**
+**From a creative brief to a real website.**
 
-Site Forge is a focused, browser-based creative website studio. Describe a client project, choose one of five art directions, and receive a detailed website blueprint from your selected model provider.
+Site Forge is a browser-based website generator with a built-in deterministic design engine. It requires no Anthropic account, API key, model subscription or separately hosted LLM.
 
-## First version
-- One-screen brief-to-blueprint workflow
-- Five curated presets: Corporate, Luxury, Web3, Real Estate, Fashion
-- Ten reusable page-architecture sections
-- Claude (default), OpenRouter and Ollama provider options
-- Mobile-first, performance-aware design guidance
+## What works now
+
+- Five curated art directions: Corporate, Luxury, Web3, Real Estate and Fashion.
+- Brief-driven generation of a complete, standalone HTML website.
+- Responsive layout with navigation, hero, editorial introduction, feature cards and contact CTA.
+- Live in-app preview using an isolated iframe.
+- Downloadable HTML output that can be hosted on any static web host.
+- Server-side input validation and HTML escaping.
+- No third-party AI provider dependency and no secret environment variables required.
 
 ## Stack
-Next.js 15 · React 19 · Tailwind CSS 4 · TypeScript · Lucide · Zod · Anthropic SDK
+
+Next.js 15 · React 19 · Tailwind CSS 4 · TypeScript · Zod · Lucide
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-## Model providers
+## Generation engine
 
-Set `ANTHROPIC_API_KEY` for Claude. Optional providers use `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`, or `OLLAMA_BASE_URL` and `OLLAMA_MODEL`. Provider keys must only be configured as server environment variables, never exposed to the browser.
+The current built-in engine is deterministic: it turns the supplied brief and selected art direction into a real responsive website without calling a hosted language model. This keeps the product usable with zero provider setup and predictable operating costs. It is not represented as an LLM.
 
-For Ollama, the model server must be reachable from the deployed application. A phone-local Ollama instance is not automatically reachable by Render.
+The generation API is provider-independent. A future hosted inference adapter can be added without changing the user's workflow or requiring Anthropic.
 
 ## Deploy on Render
 
-Create a **Web Service** from this repository. Build command: `npm install && npm run build`. Start command: `npm start`. Runtime: Node. Add the provider API key in Render environment settings. The app listens on `0.0.0.0` and uses the port supplied by the platform.
+Connect this repository as a Node Web Service.
 
-## Current scope
-The generator currently returns a structured website blueprint, not a fully compiled/exported website. The component registry, live section previews, source-code export and visual QA pipeline are planned follow-on milestones.
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Health check: `/`
+- Required API keys: none
+
+The service binds to `0.0.0.0` and uses the platform-provided port.
+
+## Current boundary
+
+The generated deliverable is a self-contained HTML website. Multi-page project generation, richer component libraries, image asset generation, visual editing and export to a complete framework project are future milestones. Do not describe those features as shipped until implemented and tested.
