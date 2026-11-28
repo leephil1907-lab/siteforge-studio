@@ -1,22 +1,23 @@
 # Site Forge
 
-**From a creative brief to a real website.**
+**From a creative brief to a multi-page website project.**
 
-Site Forge is a browser-based website generator with a built-in deterministic design engine. It requires no Anthropic account, API key, model subscription or separately hosted LLM.
+Site Forge is a browser-based website generator with a built-in deterministic design engine. It does not require Anthropic, an API key, a model subscription or a separately hosted LLM.
 
-## What works now
+## Current capabilities
 
 - Five curated art directions: Corporate, Luxury, Web3, Real Estate and Fashion.
-- Brief-driven generation of a complete, standalone HTML website.
-- Responsive layout with navigation, hero, editorial introduction, feature cards and contact CTA.
-- Live in-app preview using an isolated iframe.
-- Downloadable HTML output that can be hosted on any static web host.
+- Brief-aware industry routing for property, fashion, technology, hospitality and general businesses.
+- Generates four connected pages: Home, About, Services and Contact.
+- Shared visual system, navigation, responsive layouts and page-specific content.
+- Live Home-page preview inside the studio.
+- Downloadable ZIP containing all generated HTML pages and a README.
 - Server-side input validation and HTML escaping.
-- No third-party AI provider dependency and no secret environment variables required.
+- No third-party AI provider dependency or secret environment variables.
 
 ## Stack
 
-Next.js 15 · React 19 · Tailwind CSS 4 · TypeScript · Zod · Lucide
+Next.js 15 · React 19 · Tailwind CSS 4 · TypeScript · Zod · JSZip · Lucide
 
 ## Run locally
 
@@ -29,9 +30,9 @@ Open http://localhost:3000.
 
 ## Generation engine
 
-The current built-in engine is deterministic: it turns the supplied brief and selected art direction into a real responsive website without calling a hosted language model. This keeps the product usable with zero provider setup and predictable operating costs. It is not represented as an LLM.
+The built-in engine is deterministic. It interprets the brief using lightweight industry rules and combines the result with the selected design direction to produce a real, multi-page website project. It does not call a hosted language model and is not represented as an LLM.
 
-The generation API is provider-independent. A future hosted inference adapter can be added without changing the user's workflow or requiring Anthropic.
+The API returns the generated page files and a ZIP archive. The downloaded project can be opened locally or uploaded to a static web host. Replace the sample contact email before publishing.
 
 ## Deploy on Render
 
@@ -44,6 +45,12 @@ Connect this repository as a Node Web Service.
 
 The service binds to `0.0.0.0` and uses the platform-provided port.
 
-## Current boundary
+## Next milestones
 
-The generated deliverable is a self-contained HTML website. Multi-page project generation, richer component libraries, image asset generation, visual editing and export to a complete framework project are future milestones. Do not describe those features as shipped until implemented and tested.
+- Multi-page visual preview and page switching.
+- Editable content and design controls.
+- Real image selection and asset management.
+- Export to a complete React/Next.js project.
+- Optional hosted inference adapter, without provider lock-in.
+
+Do not describe planned features as shipped until implemented and tested.
