@@ -5,12 +5,12 @@ import { Aperture, ArrowUpRight, Check, Download, Eye, Layers3, Monitor, Palette
 import { presets, sections } from "@/lib/catalog";
 
 type Preset = typeof presets[number]["id"];
-type Editor = { title:string; description:string; email:string; background:string; accent:string; ink:string };
+type Editor = { title:string; description:string; email:string; background:string; accent:string; ink:string; homeHeadline:string; aboutHeadline:string; servicesHeadline:string; contactHeadline:string };
 type Project = { files:Record<string,string>; zipBase64:string; title:string; preset:string };
 
 const pageNames = ["index.html","about.html","services.html","contact.html"];
 const labels:Record<string,string> = {"index.html":"Home","about.html":"About","services.html":"Services","contact.html":"Contact"};
-const initialEditor:Editor = { title:"", description:"", email:"hello@example.com", background:"#f2eee7", accent:"#a48355", ink:"#26211b" };
+const initialEditor:Editor = { title:"", description:"", email:"hello@example.com", background:"#f2eee7", accent:"#a48355", ink:"#26211b", homeHeadline:"Considered in every detail.", aboutHeadline:"Good work begins with a better question.", servicesHeadline:"Thoughtful work, made useful.", contactHeadline:"Every good thing starts with a conversation." };
 
 export default function Home() {
   const [brief,setBrief] = useState("");
@@ -33,7 +33,7 @@ export default function Home() {
     try {
       const response = await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         brief:currentBrief,preset:chosenPreset,
-        editor:{title:settings.title||undefined,description:settings.description||undefined,email:settings.email||undefined,background:settings.background,accent:settings.accent,ink:settings.ink}
+        editor:{title:settings.title||undefined,description:settings.description||undefined,email:settings.email||undefined,background:settings.background,accent:settings.accent,ink:settings.ink,homeHeadline:settings.homeHeadline,aboutHeadline:settings.aboutHeadline,servicesHeadline:settings.servicesHeadline,contactHeadline:settings.contactHeadline}
       })});
       const data = await response.json();
       if(!response.ok) throw new Error(data.error||"Generation failed.");
@@ -103,6 +103,8 @@ export default function Home() {
               <p className="mt-1 text-[10px] leading-5 text-[#7e8679]">Edit the content and brand colors, then apply changes to regenerate all pages.</p>
               <label className="mt-5 block text-[10px] text-[#aab0a4]">Website title</label><input value={editor.title} onChange={e=>updateEditor("title",e.target.value)} placeholder={project.title} className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-xs outline-none focus:border-[#d6f36a]/50"/>
               <label className="mt-4 block text-[10px] text-[#aab0a4]">Hero description</label><textarea value={editor.description} onChange={e=>updateEditor("description",e.target.value)} placeholder={brief} rows={4} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-xs leading-5 outline-none focus:border-[#d6f36a]/50"/>
+              <div className="my-5 h-px bg-white/[.08]"/><div className="text-xs font-semibold">Page section headlines</div><p className="mt-1 text-[10px] leading-5 text-[#7e8679]">Tune the main heading on each page independently.</p>
+              {([["homeHeadline","Home feature heading"],["aboutHeadline","About page heading"],["servicesHeadline","Services page heading"],["contactHeadline","Contact page heading"]] as const).map(([key,label])=><div key={key} className="mt-4"><label className="block text-[10px] text-[#aab0a4]">{label}</label><input value={editor[key]} onChange={e=>updateEditor(key,e.target.value)} maxLength={120} className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-xs outline-none focus:border-[#d6f36a]/50"/></div>)}
               <label className="mt-4 block text-[10px] text-[#aab0a4]">Contact email</label><input value={editor.email} onChange={e=>updateEditor("email",e.target.value)} type="email" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-xs outline-none focus:border-[#d6f36a]/50"/>
               <div className="my-5 h-px bg-white/[.08]"/><div className="text-xs font-semibold">Brand palette</div>
               {([["background","Background"],["ink","Text"],["accent","Accent"]] as const).map(([key,label])=><div key={key} className="mt-4 flex items-center justify-between gap-3"><label className="text-[10px] text-[#aab0a4]">{label}</label><div className="flex items-center gap-2"><span className="mono text-[9px] text-[#7c8478]">{editor[key].toUpperCase()}</span><input aria-label={label+" color"} type="color" value={editor[key]} onChange={e=>updateEditor(key,e.target.value)} className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent"/></div></div>)}
