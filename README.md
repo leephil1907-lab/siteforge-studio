@@ -47,8 +47,7 @@ The service binds to `0.0.0.0` and uses the platform-provided port.
 
 ## Next milestones
 
-- Multi-page visual preview and page switching.
-- Editable content and design controls.
+- Richer section-level editing and drag-and-drop layout controls.
 - Real image selection and asset management.
 - Export to a complete React/Next.js project.
 - Optional hosted inference adapter, without provider lock-in.
